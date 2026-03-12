@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --cito-primary: #003082;
+  --cito-accent: #FF6600;
+  --cito-bg: #F8F9FA;
+  --cito-surface: #FFFFFF;
+  --cito-text: #1A1A2E;
+  --cito-text-muted: #6B7280;
+  --cito-border: #E5E7EB;
+  --cito-success: #2E7D32;
+  --cito-warning: #F57F17;
+  --cito-error: #D32F2F;
+  --cito-op-aanvraag: #9E9E9E;
+}
+
+@theme inline {
+  --color-cito-primary: var(--cito-primary);
+  --color-cito-accent: var(--cito-accent);
+  --color-cito-bg: var(--cito-bg);
+  --color-cito-surface: var(--cito-surface);
+  --color-cito-text: var(--cito-text);
+  --color-cito-text-muted: var(--cito-text-muted);
+  --color-cito-border: var(--cito-border);
+  --color-cito-success: var(--cito-success);
+  --color-cito-warning: var(--cito-warning);
+  --color-cito-error: var(--cito-error);
+  --color-cito-op-aanvraag: var(--cito-op-aanvraag);
+}
+
+body {
+  background: var(--cito-bg);
+  color: var(--cito-text);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+@media print {
+  body {
+    background: white;
+    font-size: 12px;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-expand {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .print-break {
+    page-break-before: always;
+  }
+}
