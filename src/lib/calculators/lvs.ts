@@ -14,14 +14,14 @@ export function calculateCitoLiBVOBasis(input: PricingInput): CalculationResult 
       const kosten = lj.aantalLeerlingen * prijsPerToets * lj.toetsmomenten;
       totaal += kosten;
       berekening.push(
-        `  Klas ${lj.leerjaar}: ${lj.aantalLeerlingen} ll × €${prijsPerToets.toFixed(2)} × ${lj.toetsmomenten} toets${lj.toetsmomenten > 1 ? "en" : ""} = €${kosten.toFixed(2)}`
+        `  Klas ${lj.leerjaar}: ${lj.aantalLeerlingen} ll × €${prijsPerToets.toFixed(2)} × ${lj.toetsmomenten} afname${lj.toetsmomenten > 1 ? "s" : ""} = €${kosten.toFixed(2)}`
       );
     }
   } else {
     const aantalToetsen = input.aantalToetsen ?? 3;
     totaal = aantalLeerlingen * prijsPerToets * aantalToetsen;
     berekening.push(
-      `${aantalLeerlingen} ll × €${prijsPerToets.toFixed(2)} × ${aantalToetsen} toetsen = €${totaal.toFixed(2)}`
+      `${aantalLeerlingen} ll × €${prijsPerToets.toFixed(2)} × ${aantalToetsen} afnames = €${totaal.toFixed(2)}`
     );
   }
 
@@ -52,14 +52,14 @@ export function calculateCitoLiBVOPlus(input: PricingInput): CalculationResult {
       const kosten = lj.aantalLeerlingen * prijsPerToets * lj.toetsmomenten;
       totaal += kosten;
       berekening.push(
-        `  Klas ${lj.leerjaar}: ${lj.aantalLeerlingen} ll × €${prijsPerToets.toFixed(2)} × ${lj.toetsmomenten} toets${lj.toetsmomenten > 1 ? "en" : ""} = €${kosten.toFixed(2)}`
+        `  Klas ${lj.leerjaar}: ${lj.aantalLeerlingen} ll × €${prijsPerToets.toFixed(2)} × ${lj.toetsmomenten} afname${lj.toetsmomenten > 1 ? "s" : ""} = €${kosten.toFixed(2)}`
       );
     }
   } else {
     const aantalToetsen = input.aantalToetsen ?? 3;
     totaal = aantalLeerlingen * prijsPerToets * aantalToetsen;
     berekening.push(
-      `${aantalLeerlingen} ll × €${prijsPerToets.toFixed(2)} × ${aantalToetsen} toetsen = €${totaal.toFixed(2)}`
+      `${aantalLeerlingen} ll × €${prijsPerToets.toFixed(2)} × ${aantalToetsen} afnames = €${totaal.toFixed(2)}`
     );
   }
 
@@ -94,7 +94,7 @@ export function calculateJijStandaard(input: PricingInput): CalculationResult {
     berekening: [
       `⚠️ Fictieve prijzen — werkelijke prijs op aanvraag`,
       `Schoollicentie: €${vastLicentiebedrag.toFixed(2)}`,
-      `${aantalLeerlingen} ll × €${perToetsafname.toFixed(2)} × ${aantalToetsen} toetsen = €${toetsKosten.toFixed(2)}`,
+      `${aantalLeerlingen} ll × €${perToetsafname.toFixed(2)} × ${aantalToetsen} afnames = €${toetsKosten.toFixed(2)}`,
       `Totaal per jaar: €${totaal.toFixed(2)}`,
     ],
     prijsPubliek: false,
@@ -119,7 +119,7 @@ export function calculateJijPlus(input: PricingInput): CalculationResult {
     berekening: [
       `⚠️ Fictieve prijzen — werkelijke prijs op aanvraag`,
       `Schoollicentie: €${vastLicentiebedrag.toFixed(2)}`,
-      `${aantalLeerlingen} ll × €${perToetsafname.toFixed(2)} × ${aantalToetsen} toetsen = €${toetsKosten.toFixed(2)}`,
+      `${aantalLeerlingen} ll × €${perToetsafname.toFixed(2)} × ${aantalToetsen} afnames = €${toetsKosten.toFixed(2)}`,
       `Totaal per jaar: €${totaal.toFixed(2)}`,
       `Inclusief: alle aanvullende modules`,
     ],

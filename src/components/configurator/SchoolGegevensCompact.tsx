@@ -42,7 +42,7 @@ export default function SchoolGegevensCompact({
       {/* Leerjaren selectie */}
       <div className="mb-4">
         <p className="mb-2 text-xs font-medium text-cito-text-muted">
-          Selecteer leerjaren, vul leerlingen in en stel toetsmomenten per jaar in
+          Selecteer leerjaren, vul leerlingen in en stel afnamemomenten per jaar in
         </p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-6">
           {alleLeerjaren.map((lj) => (
@@ -107,7 +107,7 @@ export default function SchoolGegevensCompact({
                         focus:border-cito-primary focus:outline-none focus:ring-1 focus:ring-cito-primary/30"
                     />
                     <span className="text-[10px] text-cito-text-muted">
-                      toetsen/jr
+                      afnames/jr
                     </span>
                   </div>
                 </div>

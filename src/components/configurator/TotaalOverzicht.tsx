@@ -29,7 +29,7 @@ export default function TotaalOverzicht({
   const samenvattingTekst = useMemo(() => {
     const lines = [
       "Rekentool VO — Prijsvergelijking",
-      `${berekeningen.aantalLeerlingen} leerlingen · ${berekeningen.aantalOnderbouw} onderbouw · ${state.aantalToetsen} toetsmomenten/jaar`,
+      `${berekeningen.aantalLeerlingen} leerlingen · ${berekeningen.aantalOnderbouw} onderbouw · ${state.aantalToetsen} afnamemomenten/jaar`,
       "",
     ];
 
@@ -103,7 +103,7 @@ export default function TotaalOverzicht({
               Totaaloverzicht
             </h2>
             <p className="mt-0.5 text-sm text-white/70">
-              {berekeningen.aantalLeerlingen} leerlingen · {state.aantalToetsen} toetsmomenten/jaar
+              {berekeningen.aantalLeerlingen} leerlingen · {state.aantalToetsen} afnamemomenten/jaar
             </p>
           </div>
           <div className="no-print flex gap-2">
