@@ -1,5 +1,44 @@
 export type Category = "LVS" | "CAP" | "SE";
 
+// ── Feature-vergelijking types ──
+
+export type FeatureKey =
+  // LVS
+  | "toets-nl-lezen" | "toets-nl-woordenschat"
+  | "toets-en-lezen" | "toets-en-woordenschat"
+  | "toets-rekenen" | "toets-adaptief" | "toets-formatief"
+  | "se-inbegrepen" | "lwh-inbegrepen" | "zelfevaluaties"
+  | "nt2-aanbod" | "toetscreatie" | "doorlopende-leerlijn"
+  | "oefenmateriaal" | "rapportage-referentieniveaus"
+  | "rapportage-portal" | "rapportage-groeiwijzer"
+  | "afname-digitaal" | "afname-papier" | "afname-dyslexie"
+  | "gepersonaliseerde-antwoorden"
+  // CAP
+  | "cap-digitaal" | "cap-papier" | "cap-cotan"
+  | "cap-rapportage" | "cap-scoreservice"
+  // SE
+  | "se-welbevinden" | "se-motivatie" | "se-zelfvertrouwen"
+  | "se-schoolveiligheid" | "se-pestgedrag" | "se-adaptief"
+  | "se-inspectie" | "se-tevredenheid"
+  // Integraties
+  | "integratie-somtoday" | "integratie-magister"
+  | "integratie-numo" | "integratie-entree";
+
+export type FeatureStatus = "included" | "optional" | "not-available" | "via-bundel";
+
+export interface ProductFeature {
+  key: FeatureKey;
+  status: FeatureStatus;
+  detail?: string;
+}
+
+export type PrijsModelType =
+  | "per-leerling-per-toets" | "per-leerling-per-jaar"
+  | "vast-plus-per-toets" | "eenmalig-plus-doorlopend"
+  | "platformlicentie" | "op-aanvraag" | "inbegrepen";
+
+export type AfnameType = "digitaal" | "papier" | "beide";
+
 export interface Product {
   id: string;
   name: string;
@@ -14,6 +53,22 @@ export interface Product {
   includedFeatures: string[];
   pricingModelLabel: string;
   bundelInfo?: string;
+  // Concurrentietool velden
+  features: ProductFeature[];
+  prijsModel: PrijsModelType;
+  afnameType: AfnameType;
+  doelgroep: string;
+  kernpunten: string[];
+  integraties: string[];
+  fictievePrijs: boolean;
+  cotanGoedgekeurd?: boolean;
+  vergelijkingsNota?: string;
+}
+
+export interface FeatureSpec {
+  key: FeatureKey;
+  label: string;
+  groep: "kernfunctie" | "rapportage" | "afname" | "integratie" | "extra";
 }
 
 export interface LeerjaarDetail {

@@ -4,6 +4,8 @@ import { useMemo } from "react";
 import { ConfiguratorState, categoryLabels } from "@/lib/types";
 import { BerekeningenResult } from "@/lib/useBerekeningen";
 import { formatEuro } from "@/lib/format";
+import { getProductById } from "@/lib/products";
+import { getVoordelen } from "@/lib/features";
 import CopyButton from "../export/CopyButton";
 import PrintButton from "../export/PrintButton";
 
@@ -324,6 +326,82 @@ export default function TotaalOverzicht({
           </div>
         </div>
       )}
+
+      {/* Waardevergelijking: voordelen nieuw vs huidig */}
+      <WaardeVergelijking berekeningen={berekeningen} />
+    </div>
+  );
+}
+
+/** Toont per categorie de functionele voordelen van nieuw boven huidig en vice versa */
+function WaardeVergelijking({ berekeningen }: { berekeningen: BerekeningenResult }) {
+  const items = berekeningen.perCategorie
+    .filter((c) => c.huidigProduct && c.nieuwProduct)
+    .map((c) => {
+      const hProduct = getProductById(c.huidigProduct!.id);
+      const nProduct = getProductById(c.nieuwProduct!.id);
+      if (!hProduct || !nProduct || hProduct.id === nProduct.id) return null;
+
+      const voordelenNieuw = getVoordelen(nProduct, hProduct, c.category);
+      const voordelenHuidig = getVoordelen(hProduct, nProduct, c.category);
+
+      if (voordelenNieuw.length === 0 && voordelenHuidig.length === 0) return null;
+
+      return { category: c.category, hProduct, nProduct, voordelenNieuw, voordelenHuidig };
+    })
+    .filter(Boolean);
+
+  if (items.length === 0) return null;
+
+  return (
+    <div className="border-t border-cito-border px-5 py-5 sm:px-6">
+      <h3 className="mb-3 text-sm font-bold text-cito-text">
+        Waardevergelijking: wat krijg je erbij?
+      </h3>
+      <div className="space-y-3">
+        {items.map((item) => {
+          if (!item) return null;
+          return (
+            <div key={item.category} className="rounded-lg border border-cito-border bg-cito-bg p-3">
+              <p className="mb-2 text-xs font-bold text-cito-primary">
+                {categoryLabels[item.category]}
+              </p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {item.voordelenNieuw.length > 0 && (
+                  <div>
+                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-cito-success">
+                      Voordelen {item.nProduct.provider} (nieuw)
+                    </p>
+                    <ul className="space-y-0.5">
+                      {item.voordelenNieuw.map((v) => (
+                        <li key={v.key} className="flex items-start gap-1 text-xs text-cito-text">
+                          <span className="text-cito-success">+</span>
+                          {v.label}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {item.voordelenHuidig.length > 0 && (
+                  <div>
+                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-cito-error">
+                      Verliest u bij overstap
+                    </p>
+                    <ul className="space-y-0.5">
+                      {item.voordelenHuidig.map((v) => (
+                        <li key={v.key} className="flex items-start gap-1 text-xs text-cito-text">
+                          <span className="text-cito-error">−</span>
+                          {v.label}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

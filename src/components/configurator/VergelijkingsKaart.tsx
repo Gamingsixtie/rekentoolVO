@@ -6,9 +6,11 @@ import {
   ProductKeuze,
   categoryLabels,
 } from "@/lib/types";
-import { getAllProductsForCategory } from "@/lib/products";
+import { getAllProductsForCategory, getProductById } from "@/lib/products";
 import { CategoryBerekening } from "@/lib/useBerekeningen";
 import { formatEuro } from "@/lib/format";
+import ProductWaarde from "./ProductWaarde";
+import FeatureMatrix from "./FeatureMatrix";
 
 interface VergelijkingsKaartProps {
   category: Category;
@@ -31,6 +33,7 @@ function ProductKolom({
   aantalLeerlingen,
   category,
   onChange,
+  toonWaarde,
 }: {
   keuze: ProductKeuze;
   productInfo: CategoryBerekening["huidigProduct"];
@@ -41,9 +44,11 @@ function ProductKolom({
   aantalLeerlingen: number;
   category: Category;
   onChange: (keuze: ProductKeuze) => void;
+  toonWaarde?: boolean;
 }) {
   const [toonOverride, setToonOverride] = useState(isOverschreven);
   const alleProducten = getAllProductsForCategory(category);
+  const volledigProduct = keuze.productId ? getProductById(keuze.productId) ?? null : null;
 
   const handmatigTotaal =
     keuze.schoollicentie !== null || keuze.prijsPerLeerling !== null
@@ -235,6 +240,10 @@ function ProductKolom({
               </div>
             </div>
           )}
+          {/* Wat zit erin? */}
+          {toonWaarde && volledigProduct && (
+            <ProductWaarde product={volledigProduct} />
+          )}
         </>
       )}
 
@@ -256,19 +265,32 @@ export default function VergelijkingsKaart({
   onChangeHuidig,
   onChangeNieuw,
 }: VergelijkingsKaartProps) {
+  const [toonDetails, setToonDetails] = useState(false);
+
   const verschil =
     berekening.huidigEffectieveKosten !== null &&
     berekening.nieuwKosten !== null
       ? berekening.nieuwKosten - berekening.huidigEffectieveKosten
       : null;
 
+  const huidigProduct = huidig.productId ? getProductById(huidig.productId) ?? null : null;
+  const nieuwProduct = nieuw.productId ? getProductById(nieuw.productId) ?? null : null;
+
   return (
     <div className="overflow-hidden rounded-xl border border-cito-border bg-cito-surface shadow-sm">
       {/* Category header */}
-      <div className="border-b border-cito-border bg-cito-primary/5 px-5 py-3">
+      <div className="flex items-center justify-between border-b border-cito-border bg-cito-primary/5 px-5 py-3">
         <h3 className="text-base font-bold text-cito-primary">
           {categoryLabels[category]}
         </h3>
+        {(huidig.productId || nieuw.productId) && (
+          <button
+            onClick={() => setToonDetails(!toonDetails)}
+            className="rounded-md border border-cito-primary/20 bg-white px-2.5 py-1 text-[11px] font-medium text-cito-primary transition-colors hover:bg-cito-primary/5"
+          >
+            {toonDetails ? "Verberg details" : "Toon inhoud & verschil"}
+          </button>
+        )}
       </div>
 
       {/* Kolomkoppen */}
@@ -298,6 +320,7 @@ export default function VergelijkingsKaart({
             aantalLeerlingen={aantalLeerlingen}
             category={category}
             onChange={onChangeHuidig}
+            toonWaarde={toonDetails}
           />
         </div>
 
@@ -319,8 +342,20 @@ export default function VergelijkingsKaart({
           aantalLeerlingen={aantalLeerlingen}
           category={category}
           onChange={onChangeNieuw}
+          toonWaarde={toonDetails}
         />
       </div>
+
+      {/* Feature vergelijking */}
+      {toonDetails && huidigProduct && nieuwProduct && (
+        <div className="border-t border-cito-border px-5 py-4">
+          <FeatureMatrix
+            category={category}
+            productA={huidigProduct}
+            productB={nieuwProduct}
+          />
+        </div>
+      )}
 
       {/* Verschilbalk */}
       {verschil !== null && (
